@@ -123,7 +123,7 @@ flowchart LR
 **File:** [`workflows/v2-advanced.json`](workflows/v2-advanced.json)
 
 ### 🟣 Version 3: Pro
-![V3 Pro workflow](docs/images/v3-pro.png)
+![V3 Pro workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/058235c8af495cc9bb053f84f6c5a43bc6c33c91/RAG%20Version%203/v3-Complete_agent.png)
 
 **What's new compared with V2:**
 - **Whole-folder knowledge base:** index every file in a Drive folder with one click, and new files are added automatically.
