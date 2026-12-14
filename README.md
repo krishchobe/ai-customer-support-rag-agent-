@@ -24,15 +24,13 @@ Three ready-to-import workflows: **Basic → Advanced → Pro**.
 6. [Applications and Use Cases](#-applications-and-use-cases)
 7. [Getting Started](#-getting-started)
 8. [Example Test Questions](#-example-test-questions)
-9. [Repository Structure](#-repository-structure)
-10. [Challenges and Lessons Learned](#-challenges-and-lessons-learned)
-11. [Known Limitations](#-known-limitations)
-12. [Roadmap](#-roadmap)
-13. [Security and Privacy](#-security-and-privacy)
-14. [Documentation](#-documentation)
-15. [Contributing](#-contributing)
-16. [License](#-license)
-17. [Author](#-author)
+9. [Challenges and Lessons Learned](#-challenges-and-lessons-learned)
+10. [Known Limitations](#-known-limitations)
+11. [Roadmap](#-roadmap)
+12. [Security and Privacy](#-security-and-privacy)
+13. [Documentation](#-documentation)
+14. [Contributing](#-contributing)
+15. [Author](#-author)
 
 ---
 
@@ -48,7 +46,7 @@ It was built in three iterations, and each one is a separate workflow you can im
 | **V2 Advanced** | Chat + contact form with email replies, automatic indexing, Pinecone |
 | **V3 Pro** | Whole-folder knowledge base, CSV/spreadsheet support, human escalation tools, channel-based reply routing |
 
-> 📷 **Demo:** `docs/images/demo.gif` *(add a short screen recording of the chat answering a question)*
+> 📷 **Demo:** ![RAG agent](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/b4ad2da1aa3f33ceabf0b5beac7ec46177d5f85d/n8n_enviornment.png)
 
 ---
 
