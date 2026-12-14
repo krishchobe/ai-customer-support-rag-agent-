@@ -277,28 +277,6 @@ To confirm retrieval is working, open the execution in n8n and check that the ve
 
 ---
 
-## 🗂 Repository Structure
-
-```text
-.
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── .gitignore
-├── workflows/
-│   ├── v1-basic.json
-│   ├── v2-advanced.json
-│   └── v3-pro.json
-└── docs/
-    ├── RAG-Support-Agent-Case-Study-PRD.pdf
-    └── images/
-        ├── v1-basic.png
-        ├── v2-advanced.png
-        ├── v3-pro.png
-        └── demo.gif
-```
-
----
 
 ## 🧗 Challenges and Lessons Learned
 
