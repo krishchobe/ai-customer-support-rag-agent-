@@ -273,6 +273,8 @@ Adapt these to your own documents:
 
 To confirm retrieval is working, open the execution in n8n and check that the vector-search tool was called and returned your document text.
 
+![question](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/af273c8ef158fe19072a14d965998a2b88c9bdbf/RAG%20Version%202/v2-response.png)
+
 ---
 
 
