@@ -139,7 +139,7 @@ flowchart LR
 - **Optional:** the router has room for a third channel (for example WhatsApp via the WhatsApp Business Cloud API) if you add the trigger and send nodes.
 
 **Best for:** a realistic support assistant with several documents and a hand-off to humans.
-**File:** [`RAG Version 3 `](RAGVersion3)
+**File:** [`RAG Version 3 `](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/0cffb09578ac4624b84ce9bd8461b54e1d235515/RAG%20Version%203)
 
 ---
 
