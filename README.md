@@ -4,7 +4,7 @@
 
 **Answer customer questions from your own documents, on website chat and by email, using Google Gemini, a vector database and n8n.**
 Three ready-to-import workflows: **Basic → Advanced → Pro**.
-
+ 
 ![n8n](https://img.shields.io/badge/built%20with-n8n-EA4B71?logo=n8n&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=googlegemini&logoColor=white)
 ![Vector DB](https://img.shields.io/badge/vector%20DB-Pinecone%20%7C%20Supabase-3ECF8E)
@@ -108,7 +108,7 @@ flowchart LR
 **What it does:** a chat message goes to an AI Agent (Google Gemini) with simple memory. The agent can search a Supabase vector store, send a Gmail message, and use a Calculator. A separate manual pipeline downloads one PDF from Google Drive, embeds it and stores it in Supabase.
 
 **Best for:** learning RAG and proving the idea on a single document.
-**File:** [`RAG Version 1`](workflows/RAGVERSION1.json)
+**File:** [`RAG Version 1`](workflows/RAG-VERSION1.json)
 
 ### 🔵 Version 2: Advanced
 ![V2 Advanced workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/142c044112427897534aac83226803c18d156206/RAG%20Version%202/v2-Complete_Agent.png)
