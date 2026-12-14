@@ -110,7 +110,7 @@ flowchart LR
 **File:** [`workflows/v1-basic.json`](workflows/RAGVERSION1.json)
 
 ### 🔵 Version 2: Advanced
-![V2 Advanced workflow](docs/images/v2-advanced.png)
+![V2 Advanced workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/142c044112427897534aac83226803c18d156206/RAG%20Version%202/v2-Complete_Agent.png)
 
 **What's new compared with V1:**
 - A **contact form** is a second entry point. Form data is normalised so chat and form share one agent.
