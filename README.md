@@ -121,7 +121,7 @@ flowchart LR
 - **Pinecone** replaces Supabase as the vector database.
 
 **Best for:** a small business that wants chat and email answers from a maintained document.
-**File:** [`RAG Version 2 `](RAGVersion2)
+**File:** [`RAG Version 2 `](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/0cffb09578ac4624b84ce9bd8461b54e1d235515/RAG-Version1)
 
 ### 🟣 Version 3: Pro
 ![V3 Pro workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/058235c8af495cc9bb053f84f6c5a43bc6c33c91/RAG%20Version%203/v3-Complete_agent.png)
