@@ -74,6 +74,9 @@ The agent follows the RAG pattern:
 2. **Retrieve:** when a customer asks a question, the agent searches the database for the most relevant chunks.
 3. **Answer:** Google Gemini writes the reply using only the retrieved content, then delivers it on the right channel.
 
+![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/bdc19d3acc0edebb93c0e81509ce794f73d1ba21/rag_rough_architecture.png)
+
+
 ```mermaid
 flowchart LR
   D["Documents in Google Drive"] --> E["Chunk + embed (Gemini)"] --> V[("Vector DB: Supabase / Pinecone")]
@@ -85,8 +88,6 @@ flowchart LR
   R --> RE["Email via Gmail + label"]
   A -. "cannot answer" .-> ES["Escalate to human by email"]
 ```
-
----
 
 ## 🧭 Versions at a Glance
 
