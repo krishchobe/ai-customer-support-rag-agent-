@@ -107,7 +107,7 @@ flowchart LR
 **What it does:** a chat message goes to an AI Agent (Google Gemini) with simple memory. The agent can search a Supabase vector store, send a Gmail message, and use a Calculator. A separate manual pipeline downloads one PDF from Google Drive, embeds it and stores it in Supabase.
 
 **Best for:** learning RAG and proving the idea on a single document.
-**File:** [`workflows/v1-basic.json`](workflows/v1-basic.json)
+**File:** [`workflows/v1-basic.json`](workflows/RAGVERSION1.json)
 
 ### 🔵 Version 2: Advanced
 ![V2 Advanced workflow](docs/images/v2-advanced.png)
