@@ -121,7 +121,7 @@ flowchart LR
 - **Pinecone** replaces Supabase as the vector database.
 
 **Best for:** a small business that wants chat and email answers from a maintained document.
-**File:** [`workflows/v2-advanced.json`](workflows/v2-advanced.json)
+**File:** [`RAG Version 2 `](RAGVersion2)
 
 ### 🟣 Version 3: Pro
 ![V3 Pro workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/058235c8af495cc9bb053f84f6c5a43bc6c33c91/RAG%20Version%203/v3-Complete_agent.png)
@@ -139,7 +139,7 @@ flowchart LR
 - **Optional:** the router has room for a third channel (for example WhatsApp via the WhatsApp Business Cloud API) if you add the trigger and send nodes.
 
 **Best for:** a realistic support assistant with several documents and a hand-off to humans.
-**File:** [`workflows/v3-pro.json`](workflows/v3-pro.json)
+**File:** [`RAG Version 3 `](RAGVersion3)
 
 ---
 
