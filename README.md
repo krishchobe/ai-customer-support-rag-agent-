@@ -8,7 +8,6 @@ Three ready-to-import workflows: **Basic → Advanced → Pro**.
 ![n8n](https://img.shields.io/badge/built%20with-n8n-EA4B71?logo=n8n&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=googlegemini&logoColor=white)
 ![Vector DB](https://img.shields.io/badge/vector%20DB-Pinecone%20%7C%20Supabase-3ECF8E)
-![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 
 </div>
