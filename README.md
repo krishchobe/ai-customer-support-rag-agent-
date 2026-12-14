@@ -102,7 +102,7 @@ flowchart LR
 | Human escalation | No | No | Yes |
 
 ### 🟢 Version 1: Basic
-![V1 Basic workflow](docs/images/v1-basic.png)
+![V1 Basic workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/74ac6b34b731b4e33aaafe7928421ed039c84997/RAG-Version1/v1-agent.png)
 
 **What it does:** a chat message goes to an AI Agent (Google Gemini) with simple memory. The agent can search a Supabase vector store, send a Gmail message, and use a Calculator. A separate manual pipeline downloads one PDF from Google Drive, embeds it and stores it in Supabase.
 
