@@ -2,7 +2,7 @@
 
 # 🤖 RAG Customer Support Agent for n8n
 
-**Answer customer questions from your own documents, on website chat and by email, using Google Gemini, a vector database and n8n.**
+**Answer customer questions from your own documents, on website chat and by email, using Google Gemini API's, a vector database and n8n. Worflows**
 Three ready-to-import workflows: **Basic → Advanced → Pro**.
  
 ![n8n](https://img.shields.io/badge/built%20with-n8n-EA4B71?logo=n8n&logoColor=white)
