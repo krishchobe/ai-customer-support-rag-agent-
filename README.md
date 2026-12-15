@@ -46,7 +46,7 @@ It was built in three iterations, and each one is a separate workflow you can im
 | **V2 Advanced** | Chat + contact form with email replies, automatic indexing, Pinecone |
 | **V3 Pro** | Whole-folder knowledge base, CSV/spreadsheet support, human escalation tools, channel-based reply routing |
 
-> 📷 **Demo:** ![RAG agent](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/b4ad2da1aa3f33ceabf0b5beac7ec46177d5f85d/n8n_enviornment.png)
+> 📷 **Demo:** ![RAG agent](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/architecture/n8n_enviornment.png)
 
 ---
 
@@ -74,9 +74,9 @@ The agent follows the RAG pattern:
 2. **Retrieve:** when a customer asks a question, the agent searches the database for the most relevant chunks.
 3. **Answer:** Google Gemini writes the reply using only the retrieved content, then delivers it on the right channel.
 
-![RAG Architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/docs/rag-architecture.jpg)
+![RAG Architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/architecture/rag-architecture.jpg)
 
-![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/docs/rag_rough_architecture.png)
+![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/architecture/rag_rough_architecture.png)
 
 
 ```mermaid
