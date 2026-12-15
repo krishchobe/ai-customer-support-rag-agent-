@@ -76,9 +76,6 @@ The agent follows the RAG pattern:
 
 ![RAG Architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/architecture/rag-architecture.jpg)
 
-![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/architecture/rag_rough_architecture.png)
-
-
 ```mermaid
 flowchart LR
   D["Documents in Google Drive"] --> E["Chunk + embed (Gemini)"] --> V[("Vector DB: Supabase / Pinecone")]
@@ -90,6 +87,9 @@ flowchart LR
   R --> RE["Email via Gmail + label"]
   A -. "cannot answer" .-> ES["Escalate to human by email"]
 ```
+
+![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/architecture/rag_rough_architecture.png)
+
 
 ## 🧭 Versions at a Glance
 
