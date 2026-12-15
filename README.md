@@ -74,9 +74,9 @@ The agent follows the RAG pattern:
 2. **Retrieve:** when a customer asks a question, the agent searches the database for the most relevant chunks.
 3. **Answer:** Google Gemini writes the reply using only the retrieved content, then delivers it on the right channel.
 
-![RAG Architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/078537f4ac9720ed5417eed304ecf3f326e0ccce/docs/rag-architecture.jpg)
+![RAG Architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/docs/rag-architecture.jpg)
 
-![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/bdc19d3acc0edebb93c0e81509ce794f73d1ba21/docs/rag_rough_architecture.png)
+![handdrawn architecture](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/docs/rag_rough_architecture.png)
 
 
 ```mermaid
@@ -105,7 +105,7 @@ flowchart LR
 | Human escalation | No | No | Yes |
 
 ### 🟢 Version 1: Basic
-![V1 Basic workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/74ac6b34b731b4e33aaafe7928421ed039c84997/Version-1/Screenshots/v1-agent.png)
+![V1 Basic workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/Version-1/Screenshots/v1-agent.png)
 
 **What it does:** a chat message goes to an AI Agent (Google Gemini) with simple memory. The agent can search a Supabase vector store, send a Gmail message, and use a Calculator. A separate manual pipeline downloads one PDF from Google Drive, embeds it and stores it in Supabase.
 
@@ -113,7 +113,7 @@ flowchart LR
 **File:** [`RAG Version 1`](Version-1)
 
 ### 🔵 Version 2: Advanced
-![V2 Advanced workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/142c044112427897534aac83226803c18d156206/Version-2/Screenshots/v2-Complete_Agent.png)
+![V2 Advanced workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/Version-2/Screenshots/v2-Complete_Agent.png)
 
 **What's new compared with V1:**
 - A **contact form** is a second entry point. Form data is normalised so chat and form share one agent.
@@ -123,10 +123,10 @@ flowchart LR
 - **Pinecone** replaces Supabase as the vector database.
 
 **Best for:** a small business that wants chat and email answers from a maintained document.
-**File:** [`Version-2 `](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/0cffb09578ac4624b84ce9bd8461b54e1d235515/Version-2)
+**File:** [`Version-2 `](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/main/Version-2)
 
 ### 🟣 Version 3: Pro
-![V3 Pro workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/058235c8af495cc9bb053f84f6c5a43bc6c33c91/Version-3/Screenshots/v3-Complete_agent.png)
+![V3 Pro workflow](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/Version-3/Screenshots/v3-Complete_agent.png)
 
 **What's new compared with V2:**
 - **Whole-folder knowledge base:** index every file in a Drive folder with one click, and new files are added automatically.
@@ -141,7 +141,7 @@ flowchart LR
 - **Optional:** the router has room for a third channel (for example WhatsApp via the WhatsApp Business Cloud API) if you add the trigger and send nodes.
 
 **Best for:** a realistic support assistant with several documents and a hand-off to humans.
-**File:** [`Version-3 `](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/0cffb09578ac4624b84ce9bd8461b54e1d235515/Version-3)
+**File:** [`Version-3 `](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/main/Version-3)
 
 ---
 
@@ -276,7 +276,7 @@ Adapt these to your own documents:
 
 To confirm retrieval is working, open the execution in n8n and check that the vector-search tool was called and returned your document text.
 
-![question](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/af273c8ef158fe19072a14d965998a2b88c9bdbf/Version-2/v2-response.png)
+![question](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/Version-2/Screenshots/v2-response.png)
 
 ---
 
@@ -333,7 +333,7 @@ To confirm retrieval is working, open the execution in n8n and check that the ve
 ## 📘 Documentation
 
 A full case study with product requirements, architecture, test plan, risks and roadmap:
-👉 [`RAG-Support-Agent-Case-Study-PRD.pdf`](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/617d0aea101e3930a3965a626f273e60e62de2b2/docs/RAG-Support-Agent-Case-study-PRD.pdf)
+👉 [`RAG-Support-Agent-Case-Study-PRD.pdf`](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/docs/RAG-Support-Agent-Case-study-PRD.pdf)
 
 ---
 
