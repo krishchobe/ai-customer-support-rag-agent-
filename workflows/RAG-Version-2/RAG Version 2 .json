@@ -1,0 +1,591 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. KNOWLEDGE BASE INGESTION\nA Google Drive file you choose is watched. When it changes it is downloaded, chunked, embedded (Google Gemini) and stored in Pinecone.\n\nPinecone: create a classic index whose dimension matches your embeddings model, metric cosine.\nUse the same embeddings node for inserting and searching.",
+        "height": 212,
+        "width": 556,
+        "color": 4
+      },
+      "id": "c2d862a0-f968-4017-8e33-b47ef5540998",
+      "name": "Note Ingestion",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1696
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFile",
+        "fileToWatch": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        }
+      },
+      "id": "34f4c16c-c635-4998-9808-e387e9ab7512",
+      "name": "Drive New File",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -992,
+        1664
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf",
+              "sheetsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "id": "b1617cac-40e9-4272-8799-e7d0010e24e5",
+      "name": "Download File",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -768,
+        1664
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "options": {}
+      },
+      "id": "4e020f44-b054-4eae-9dfe-8589b98dff2b",
+      "name": "Pinecone Insert",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -528,
+        1664
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "id": "42ed0443-5781-440a-810c-513adc34d8b1",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        -448,
+        1856
+      ]
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 150,
+        "options": {}
+      },
+      "id": "a8c7d3b4-1f14-4344-b0dc-e7148e9ae7b5",
+      "name": "Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        1776
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. SUPPORT AGENT\nTrigger A: website chat (hosted / embeddable widget)\nTrigger B: 'On form submission' (n8n form with Name, Email and Query)\n\nBoth go to the same Google Gemini agent, which searches Pinecone before answering.\nChat -> reply shown in chat. Form -> reply emailed via Gmail.\n\nIf you change the form fields, update 'Normalize Form Input'.",
+        "height": 236,
+        "width": 576,
+        "color": 5
+      },
+      "id": "0614db1a-3f64-48c4-bc8a-c7b2941caf78",
+      "name": "Note Agent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "allowedOrigins": "*",
+          "subtitle": "Ask us anything - we usually reply instantly.",
+          "title": "Customer Support"
+        }
+      },
+      "id": "1df65f1a-6deb-4900-ba6a-f3e34aadc287",
+      "name": "Website Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -960,
+        1232
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1000000-0000-4000-8000-000000000001",
+              "name": "email",
+              "value": "={{ $json['Email Address'] || $json['Email address'] || $json['Email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b1000000-0000-4000-8000-000000000002",
+              "name": "chatInput",
+              "value": "={{ $json.Query }}",
+              "type": "string"
+            },
+            {
+              "id": "b1000000-0000-4000-8000-000000000003",
+              "name": "sessionId",
+              "value": "={{ 'form-' + ($json.row_number || $execution.id) }}",
+              "type": "string"
+            },
+            {
+              "id": "5c1b5c45-1641-4f9d-88c3-f3dffdd81deb",
+              "name": "name",
+              "value": "={{ $json.NAME }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "212582a1-ec2f-4105-b24d-df89bf5f1cdb",
+      "name": "Normalize Form Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -720,
+        1408
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.source === 'form' ? '[Reply format: email] ' : '[Reply format: live chat] ' }}{{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are a friendly, professional customer support agent for our company.\n\nRules:\n1. ALWAYS call the company_knowledge_base tool first to look up relevant information before answering.\n2. Answer ONLY using information returned by the tool. Never invent policies, prices, features or links.\n3. If the knowledge base does not contain the answer, say so honestly and tell the customer a human team member will follow up. Do not guess.\n4. If the message is just a greeting or small talk, respond warmly without searching.\n5. Reply in the same language the customer used.\n6. Format: if the message starts with [Reply format: live chat], keep it short, clear and conversational. If it starts with [Reply format: email], write a complete email body with a greeting, a clear answer, and a polite sign-off from 'The Support Team'. Never mention the format tag, the tool, or the knowledge base itself."
+        }
+      },
+      "id": "974c05fb-ae8a-4287-99ed-f7569e7d557e",
+      "name": "AI Support Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        1280
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 8
+      },
+      "id": "b218072d-bba9-46b2-9326-7697280ee7ba",
+      "name": "Chat Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        1488
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Searches the company's support documents (FAQs, policies, product guides). Use it to find the answer to any customer question.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "topK": 20,
+        "options": {}
+      },
+      "id": "92b05af9-1cac-4190-85df-00f2224dac81",
+      "name": "Knowledge Base Search",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -192,
+        1552
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1000000-0000-4000-8000-000000000001",
+              "leftValue": "={{ $('Website Chat Trigger').isExecuted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "155cadc5-bc35-4822-8df3-580cbb338f23",
+      "name": "Is Chat",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -80,
+        1280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1000000-0000-4000-8000-000000000001",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1fd7404c-4fa5-45fc-aef9-7b71315dec16",
+      "name": "Chat Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        160,
+        1184
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Normalize Form Input').item.json.email }}",
+        "subject": "=Customer Support | {{ $('On form submission').item.json.NAME }}",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "352bf198-87b0-406b-a5b0-f09fd6c99a59",
+      "name": "Send Email Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        176,
+        1408
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "CONTACT",
+        "formDescription": "ANSWER",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "NAME"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Query",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -960,
+        1408
+      ],
+      "id": "393e4082-f8d9-4a78-936d-eb4d4f32e406",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        1488
+      ],
+      "id": "2e10b925-73a3-4699-b8d1-32f23d5ec99e",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        1872
+      ],
+      "id": "91b32576-5786-4863-81bb-8df8c8a16231",
+      "name": "Embeddings Google Gemini"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6c88b2b3-b3f4-4491-8e15-e12b37c7509a",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        384,
+        1184
+      ],
+      "id": "62ffeb80-3833-4c44-8e7d-b4871f0234bc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "## SETUP (read first)\n\n1. Add YOUR OWN credentials (nodes show a warning until you do):\n   - Google Drive: 'Drive New File', 'Download File'\n   - Google Gemini: 'Google Gemini Chat Model', 'Embeddings Google Gemini'\n   - Pinecone: 'Pinecone Insert', 'Knowledge Base Search'\n   - Gmail: 'Send Email Gmail'\n2. Pinecone: create a classic index (name, dimension = your embeddings model's size, metric cosine). Select it in BOTH Pinecone nodes.\n3. Google Drive: in 'Drive New File' and 'Download File' select YOUR knowledge-base file.\n4. Edit the email subject in 'Send Email Gmail' to include your company name.\n5. Paste this workflow into a BLANK n8n workflow. Click 'Execute step' on 'Pinecone Insert' once to index your file, then test the chat and the form.\n\nNever share exports that contain credentials or personal IDs.",
+        "height": 520,
+        "width": 560,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1620,
+        1000
+      ],
+      "typeVersion": 1,
+      "id": "7b2d9a31-4c6e-4f0b-8a15-6e3d1c9f2a47",
+      "name": "Setup Instructions"
+    }
+  ],
+  "connections": {
+    "Drive New File": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Insert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Insert",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Support Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Form Input": {
+      "main": [
+        [
+          {
+            "node": "AI Support Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Support Agent": {
+      "main": [
+        [
+          {
+            "node": "Is Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Support Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Knowledge Base Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Support Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Chat": {
+      "main": [
+        [
+          {
+            "node": "Chat Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Reply": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email Gmail": {
+      "main": [
+        []
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Normalize Form Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Support Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Insert",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Knowledge Base Search",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}
