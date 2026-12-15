@@ -333,7 +333,7 @@ To confirm retrieval is working, open the execution in n8n and check that the ve
 ## 📘 Documentation
 
 A full case study with product requirements, architecture, test plan, risks and roadmap:
-👉 [`docs/RAG-Support-Agent-Case-Study-PRD.pdf`](docs/RAG-Support-Agent-Case-Study-PRD.pdf)
+👉 [`RAG-Support-Agent-Case-Study-PRD.pdf`](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/617d0aea101e3930a3965a626f273e60e62de2b2/RAG-Support-Agent-Case-study-PRD.pdf)
 
 ---
 
