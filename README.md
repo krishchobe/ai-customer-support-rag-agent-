@@ -276,6 +276,8 @@ Adapt these to your own documents:
 
 To confirm retrieval is working, open the execution in n8n and check that the vector-search tool was called and returned your document text.
 
+Access Test Question Excel Sheet to test your Model :[30-Test-Questions](https://github.com/krishchobe/ai-customer-support-rag-agent-/tree/0fe9330e9ea3532fbbc8ae39d359d19f9fe20d70/sample-knowledge-base/Test-Questions)
+
 ![question](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/Version-2/Screenshots/v2-response.png)
 
 ---
