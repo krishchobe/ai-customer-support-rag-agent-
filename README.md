@@ -335,7 +335,7 @@ Access Test Question Excel Sheet to test your Model :[30-Test-Questions](https:/
 ## 📘 Documentation
 
 A full case study with product requirements, architecture, test plan, risks and roadmap:
-👉 [`RAG-Support-Agent-Case-Study-PRD.pdf`](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/main/docs/RAG-Support-Agent-Case-study-PRD.pdf)
+👉 [`RAG-Support-Agent-Case-Study-PRD.pdf`](https://github.com/krishchobe/ai-customer-support-rag-agent-/blob/76e603baed8cf5ce4946f9b6d0124f8559b2df15/docs/RAG-Support-Agent-Case-Study.pdf)
 
 ---
 
